@@ -1,0 +1,204 @@
+/* =============================================
+   GARDEN LIFE
+   ============================================= */
+
+.garden-life {
+  background: linear-gradient(180deg, var(--color-cream) 0%, var(--color-yellow-light) 100%);
+  position: relative;
+}
+
+/* About Layout */
+.gl-about {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 5rem;
+  align-items: center;
+  margin-bottom: 5rem;
+}
+
+.gl-about-text { margin-bottom: 1rem; }
+.gl-about-text-2 { margin-bottom: 2rem; color: var(--color-muted); }
+
+/* Values */
+.gl-values {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 2.5rem;
+}
+.gl-value-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+}
+.gl-value-icon {
+  font-size: 1.5rem;
+  flex-shrink: 0;
+  margin-top: 0.1rem;
+}
+.gl-value-title {
+  font-weight: 700;
+  font-size: 0.95rem;
+  margin-bottom: 0.15rem;
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+}
+.gl-value-desc {
+  font-size: 0.88rem;
+  color: var(--color-muted);
+  line-height: 1.5;
+}
+
+/* Right Side - decorative */
+.gl-about-right {
+  position: relative;
+  height: 420px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Stat Blobs */
+.gl-stat-blob {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  border-radius: 60% 40% 55% 45% / 45% 55% 45% 55%;
+  padding: 1.5rem;
+  box-shadow: var(--shadow-md);
+}
+.gl-stat-num {
+  font-family: var(--font-heading);
+  font-size: 2.5rem;
+  line-height: 1;
+  color: var(--color-dark);
+}
+.gl-stat-word {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-muted);
+  line-height: 1.4;
+  margin-top: 0.3rem;
+}
+
+.gl-stat-1 {
+  width: 160px; height: 160px;
+  background: var(--color-yellow);
+  top: 10%; left: 5%;
+  border-radius: 60% 40% 55% 45% / 45% 55% 45% 55%;
+}
+.gl-stat-2 {
+  width: 150px; height: 150px;
+  background: var(--color-blue);
+  top: 5%; right: 10%;
+  border-radius: 40% 60% 45% 55% / 55% 45% 55% 45%;
+}
+.gl-stat-3 {
+  width: 170px; height: 170px;
+  background: var(--color-green-light);
+  bottom: 5%; left: 20%;
+  border-radius: 50% 50% 40% 60% / 30% 60% 40% 70%;
+}
+
+/* Decorative ring */
+.gl-deco-ring {
+  width: 280px; height: 280px;
+  border-radius: 50%;
+  border: 3px dashed rgba(255,215,0,0.5);
+  position: absolute;
+}
+
+/* Dot grid */
+.gl-deco-dots {
+  position: absolute;
+  bottom: 0; right: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+.gl-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--color-yellow-deep);
+  opacity: 0.4;
+}
+
+/* Moments */
+.gl-moments-header { margin-bottom: 2rem; }
+.gl-moments {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+}
+
+.gl-moment-card {
+  position: relative;
+  background: var(--color-white);
+  border-radius: 24px 8px 24px 8px;
+  padding: 1.75rem 1.5rem;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition-smooth);
+  overflow: hidden;
+}
+.gl-moment-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--accent);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: 0;
+}
+.gl-moment-card:hover::before { opacity: 0.08; }
+.gl-moment-card:hover {
+  transform: translateY(-6px) rotate(0.5deg);
+  box-shadow: var(--shadow-md);
+}
+
+.gl-moment-emoji {
+  font-size: 2.5rem;
+  margin-bottom: 0.75rem;
+  display: block;
+  position: relative;
+  z-index: 1;
+}
+.gl-moment-title {
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+  margin-bottom: 0.5rem;
+  color: var(--color-dark);
+  position: relative;
+  z-index: 1;
+}
+.gl-moment-desc {
+  font-size: 0.88rem;
+  line-height: 1.65;
+  color: var(--color-muted);
+  position: relative;
+  z-index: 1;
+}
+.gl-moment-accent-line {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 4px;
+  width: 40%;
+  background: var(--accent);
+  border-radius: 0 4px 0 0;
+  transition: width 0.3s ease;
+}
+.gl-moment-card:hover .gl-moment-accent-line { width: 100%; }
+
+@media (max-width: 900px) {
+  .gl-about { grid-template-columns: 1fr; gap: 2rem; }
+  .gl-about-right { height: 300px; }
+  .gl-moments { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 600px) {
+  .gl-moments { grid-template-columns: 1fr; }
+}
